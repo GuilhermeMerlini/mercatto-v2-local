@@ -2,9 +2,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
+from sqlalchemy import update
 from sqlmodel import Session, select
 
-from app.core.errors import InvalidInputError
+from app.core.errors import InvalidInputError, NotFoundError
 from app.modules.catalog.service import get_product, update_rating
 from app.modules.reviews.models import Review
 from app.modules.users.service import find_user
@@ -83,3 +84,13 @@ def get_aggregate(session: Session, product_id: int) -> RatingAggregate:
 
     average_rating = float(round(Decimal(sum(stars)) / Decimal(len(stars)), 2))
     return RatingAggregate(product_id=product_id, average_rating=average_rating, review_count=len(stars))
+
+
+def mark_helpful(session: Session, review_id: int) -> ReviewView:
+    result = session.execute(
+        update(Review).where(Review.id == review_id).values(helpful_count=Review.helpful_count + 1)
+    )
+    session.commit()
+    if result.rowcount == 0:
+        raise NotFoundError("Review not found")
+    return _to_view(session, session.get(Review, review_id))

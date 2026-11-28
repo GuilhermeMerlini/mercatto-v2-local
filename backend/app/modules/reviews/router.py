@@ -27,3 +27,11 @@ def create_review(
     return service.create_review(
         session, product_id, current_user.id, review.stars, review.title, review.text
     )
+
+
+@router.post("/{review_id}/helpful")
+def mark_review_helpful(
+    review_id: int,
+    session: Session = Depends(get_session),
+) -> service.ReviewView:
+    return service.mark_helpful(session, review_id)
