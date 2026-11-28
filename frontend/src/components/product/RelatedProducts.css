@@ -1,0 +1,28 @@
+.related-section {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+}
+
+.related-section__heading {
+  font-size: var(--font-size-h2);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
+}
+
+.related-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--spacing-md);
+}
+
+.related-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.related-product-reason {
+  font-size: var(--font-size-body-small);
+  color: var(--color-text-light);
+  margin: 0;
+}

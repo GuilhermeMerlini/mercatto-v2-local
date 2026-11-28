@@ -13,6 +13,8 @@ import { Select } from "../components/ui/Select";
 import { useAuth } from "../auth/AuthContext";
 import { useCart } from "../cart/CartContext";
 import "./Product.css";
+import { RelatedProducts } from "../components/product/RelatedProducts";
+import { ProductReviews } from "../components/product/ProductReviews";
 
 /** Quantidade e "Add to cart". Fica em componente próprio, com key, para zerar ao trocar de produto. */
 function BuyBox({ product }: { product: Product }) {
@@ -76,6 +78,16 @@ const Product: FC = () => {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  /** Recarrega a nota média depois de uma avaliação nova, sem voltar ao Spinner. */
+  const reloadProduct = async () => {
+    if (!id) return;
+    try {
+      setProduct(await api<Product>(`/api/catalog/products/${id}`));
+    } catch {
+      // mantém o produto que já está na tela
+    }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -177,6 +189,8 @@ const Product: FC = () => {
           <BuyBox key={product.id} product={product} />
         </div>
       </Card>
+      <RelatedProducts productId={product.id} />
+      <ProductReviews product={product} onReviewPosted={reloadProduct} />
     </div>
   );
 };
