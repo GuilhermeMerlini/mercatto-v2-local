@@ -3,58 +3,29 @@ id: 29-front-orders
 title: "front: meus pedidos e detalhes do pedido"
 depends: [28-front-checkout]
 provides: []
-context_files: [frontend/DESIGN.md, frontend/src/styles/tokens.css, frontend/src/components/orders/AddressFields.tsx, backend/app/modules/orders/schemas.py, frontend/src/__tests__/issue_29_orders.test.tsx]
-test_cmd: python harness/export_openapi.py > frontend/openapi.json && cd frontend && npm install --no-audit --no-fund --silent && npm run gen:api && { DEBUG_PRINT_LIMIT=1500 npx vitest run src/__tests__/issue_29_orders.test.tsx; t=$?; npm run build; b=$?; [ $t -eq 0 ] && [ $b -eq 0 ]; }
+context_files: [frontend/DESIGN.md, frontend/src/styles/tokens.css, backend/app/modules/orders/schemas.py, frontend/src/__tests__/issue_29a_orders_list.test.tsx, frontend/src/__tests__/issue_29b_order_detail.test.tsx]
+test_cmd: python harness/export_openapi.py > frontend/openapi.json && cd frontend && npm install --no-audit --no-fund --silent && npm run gen:api && { DEBUG_PRINT_LIMIT=1500 npx vitest run src/__tests__/issue_29a_orders_list.test.tsx src/__tests__/issue_29b_order_detail.test.tsx; t=$?; npm run build; b=$?; [ $t -eq 0 ] && [ $b -eq 0 ]; }
 max_iters: 4
 ---
 # front: meus pedidos e detalhes do pedido
 
-Os testes estão em `frontend/src/__tests__/issue_29_orders.test.tsx` e **não podem ser
-alterados**.
+Dividida em **29a** (status, datas e a lista `/orders`) e **29b** (a página `/orders/:id`). Os
+testes estão em `frontend/src/__tests__/issue_29a_orders_list.test.tsx` e
+`issue_29b_order_detail.test.tsx` e **não podem ser alterados**. Os detalhes estão em
+`29a-front-orders-list.md` e `29b-front-order-detail.md`.
 
-A interface é em **inglês**: os textos entre aspas abaixo são exatos (os testes procuram por eles).
+A interface é em **inglês**: os textos entre aspas são exatos (os testes procuram por eles).
 
-Crie `src/lib/orderStatus.ts`, que traduz os status:
+## Meus pedidos (`/orders`) — 29a
 
-| Campo | Valor | Texto |
-|---|---|---|
-| `status` | `PENDING`, `PROCESSING` | Processing |
-| `status` | `PAID` | Paid |
-| `status` | `FAILED` | Payment declined |
-| `status` | `CANCELLED` | Cancelled |
-| `fulfillment_status` | `NOT_SHIPPED` | Preparing shipment |
-| `fulfillment_status` | `SHIPPED` | Shipped |
-| `fulfillment_status` | `OUT_FOR_DELIVERY` | Out for delivery |
-| `fulfillment_status` | `DELIVERED` | Delivered |
+`src/lib/orderStatus.ts` traduz os status, e `src/lib/date.ts` formata as datas.
+`GET /api/orders`, com um card por pedido ("Order #<id>", a data, o total, o status, a previsão
+de entrega e o link "View details"). Sem pedidos → "You have no orders yet".
 
-## Meus pedidos (`/orders`)
+## Pedido (`/orders/:id`) — 29b
 
-`GET /api/orders`. Um card por pedido, com:
-- "Order #<id>";
-- a data;
-- o total;
-- o status traduzido (se pago, o de entrega);
-- "Estimated delivery: <date>", quando houver;
-- um link "View details".
-
-Sem pedidos → `EmptyState` com o título "You have no orders yet".
-
-## Pedido (`/orders/:id`)
-
-`GET /api/orders/:id`. 404 ou 403 → "Order not found".
-
-- Com `?placed=1`: `PAID` mostra o banner "Order placed!"; `FAILED` mostra o alerta
-  "Payment declined".
-- Itens: busca nome e imagem em `GET /api/catalog/products/:id` de cada item. Se o produto não
-  existir mais, mostra "Product unavailable".
-- Mostra o total, o endereço, o método de entrega e a forma de pagamento.
-- Linha do tempo da entrega com as 4 etapas. As concluídas mostram a data. Use uma lista
-  ordenada e marque a etapa atual com `aria-current="step"`.
-- Botão "Change address", só se `fulfillment_status === "NOT_SHIPPED"` e o pedido não está
-  cancelado.
-  - Abre `AddressFields` preenchido e "Save address" (`PATCH /api/orders/:id/address`).
-  - 409 → `ErrorMessage`.
-- Se `FAILED`: um rádio de forma de pagamento e o botão "Retry payment"
-  (`POST /api/orders/:id/payment`).
-  - A página se atualiza com o resultado.
-  - 409 → `ErrorMessage` com o `detail`.
+`GET /api/orders/:id`. 404 ou 403 → "Order not found". Com `?placed=1`, "Order placed!" ou
+"Payment declined". Itens com nome e imagem do catálogo ("Product unavailable" se o produto não
+existir mais), total, endereço, entrega e pagamento, a linha do tempo da entrega, "Change
+address" (`PATCH /api/orders/:id/address`) e, se o pagamento foi recusado, "Retry payment"
+(`POST /api/orders/:id/payment`).
