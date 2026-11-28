@@ -1,0 +1,125 @@
+.reviews-section {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+}
+
+.reviews-section__heading {
+  font-size: var(--font-size-h2);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
+}
+
+.reviews-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.reviews-summary__rating {
+  font-size: var(--font-size-body-large);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.reviews-summary__count {
+  font-size: var(--font-size-body-small);
+  color: var(--color-text-light);
+}
+
+.reviews-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-md);
+}
+
+.reviews-list__item {
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding: var(--spacing-md) 0;
+}
+
+.reviews-item__author {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reviews-item__stars {
+  margin-bottom: var(--spacing-xs);
+}
+
+.reviews-item__title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reviews-item__text {
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reviews-item__date {
+  font-size: var(--font-size-body-small);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reviews-item__actions {
+  margin-top: var(--spacing-xs);
+}
+
+.reviews-empty {
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-md);
+}
+
+.reviews-form {
+  border-top: var(--border-width) solid var(--color-border);
+  padding-top: var(--spacing-md);
+}
+
+.reviews-form__heading {
+  font-size: var(--font-size-h3);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
+}
+
+.reviews-form__stars {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.reviews-form__star-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+}
+
+.reviews-form__star-input {
+  margin: 0;
+}
+
+.reviews-form__star-text {
+  font-size: var(--font-size-body-small);
+  color: var(--color-text-light);
+}
+
+.reviews-signin {
+  margin-top: var(--spacing-md);
+}
+
+.reviews-signin__link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.reviews-signin__link:hover {
+  text-decoration: underline;
+}
+
+.reviews-form__comment {
+  resize: vertical;
+}
