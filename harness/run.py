@@ -246,13 +246,13 @@ def apply_files(reply: str):
 
 
 def edit_feedback(errors) -> str:
-    """Mensagem para o modelo sobre os EDIT que falharam, com o conteúdo atual dos arquivos."""
+    """Mensagem para o modelo sobre os EDIT que falharam. O conteúdo atual dos arquivos já vai no
+    prompt (em ARQUIVOS EXISTENTES ou TRABALHO ANTERIOR), então não é repetido aqui."""
     if not errors:
         return ""
     msgs = "\n".join(f"- {rel}: {err}" for rel, err in errors)
-    files = read_files(sorted({rel for rel, _ in errors if (ROOT / rel).exists()}))
-    return (f"Alguns blocos FILE/EDIT não foram aplicados:\n{msgs}\n"
-            f"Conteúdo atual desses arquivos (copie o SEARCH exatamente daqui):\n{files}\n\n")
+    return (f"Alguns blocos FILE/EDIT da tentativa anterior não foram aplicados:\n{msgs}\n"
+            "O conteúdo atual desses arquivos está acima; copie o SEARCH exatamente de lá.\n\n")
 
 
 SUMMARY_MARK = "short test summary info"
@@ -313,9 +313,39 @@ def register_ci_tests(meta) -> None:
         print(f"[{meta['id']}] CI: registrado em .github/ci-tests.txt: {added}", flush=True)
 
 
+def attempt_prompt(meta, body, output=None, changed=(), edit_errors=(), hint=None) -> str:
+    """Prompt de uma tentativa, montado do zero, sem o histórico das anteriores.
+
+    O estado do trabalho vai nos próprios arquivos: `build_prompt` relê os `context_files` (já com o
+    que o modelo alterou) e "TRABALHO ANTERIOR" traz os demais arquivos criados ou alterados. Da
+    tentativa anterior só vem a saída dos testes. Assim o prompt não cresce a cada tentativa e não
+    estoura a janela de contexto do modelo.
+    """
+    prompt = build_prompt(meta, body)
+    if output is not None:
+        context = meta.get("context_files", [])
+        work = current_work_files(exclude=context)
+        # EDIT que falhou num arquivo sem mudanças e fora do contexto: mostra o arquivo mesmo assim.
+        work += sorted({rel for rel, _ in edit_errors
+                        if rel not in context and rel not in work and (ROOT / rel).exists()})
+        if work:
+            prompt += f"\n\n# TRABALHO ANTERIOR (continue a partir daqui)\n{read_files(work)}"
+        if changed:
+            prompt += f"\n\nNa tentativa anterior você alterou: {list(changed)}."
+        prompt += (
+            f"\n\n{edit_feedback(edit_errors)}"
+            f"# SAÍDA ATUAL DOS TESTES\n{output}\n\n"
+            "Corrija ou complete o que falta. Para arquivos que já existem, prefira blocos EDIT, "
+            "com o SEARCH copiado exatamente do conteúdo atual mostrado acima."
+        )
+    if hint:
+        prompt += f"\n\n# INSTRUÇÃO EXTRA (siga com prioridade)\n{hint.strip()}"
+    return prompt
+
+
 def run_issue(issue_path: Path, model: str, resume: bool = False, hint: str | None = None):
     meta, body = load_issue(issue_path)
-    prompt = build_prompt(meta, body)
+    output, changed, edit_errors = None, [], []
     if resume:
         ok, output = run_tests(meta["test_cmd"])
         if ok:
@@ -324,26 +354,21 @@ def run_issue(issue_path: Path, model: str, resume: bool = False, hint: str | No
             return
         work = current_work_files(exclude=meta.get("context_files", []))
         print(f"[{meta['id']}] retomando com {len(work)} arquivo(s) existente(s): {work}", flush=True)
-        prompt += (
-            f"\n\n# TRABALHO ANTERIOR (continue a partir daqui)\n{read_files(work)}\n\n"
-            f"# SAÍDA ATUAL DOS TESTES\n{output}\n\n"
-            "Corrija ou complete o que falta. Para arquivos que já existem, prefira blocos EDIT."
-        )
-    if hint:
-        prompt += f"\n\n# INSTRUÇÃO EXTRA (siga com prioridade)\n{hint.strip()}"
-    messages = [
-        {"role": "system", "content": SYSTEM},
-        {"role": "user", "content": prompt},
-    ]
     log = {
         "issue": meta["id"], "model": model, "iters": 0, "passed": False, "resumed": resume, "hint": bool(hint),
-        "prompt_tokens": 0, "completion_tokens": 0, "prompt_chars": len(prompt), "ts": int(time.time()),
+        "prompt_tokens": 0, "completion_tokens": 0, "prompt_chars": 0, "ts": int(time.time()),
     }
     t0 = time.time()
 
     for i in range(1, meta.get("max_iters", 4) + 1):
         log["iters"] = i
-        print(f"[{meta['id']}] tentativa {i}: aguardando o modelo {model}...", flush=True)
+        prompt = attempt_prompt(meta, body, output, changed, edit_errors, hint)
+        log["prompt_chars"] = max(log["prompt_chars"], len(prompt))
+        messages = [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": prompt},
+        ]
+        print(f"[{meta['id']}] tentativa {i}: aguardando o modelo {model} ({len(prompt)} chars)...", flush=True)
         resp = client.chat.completions.create(
             model=model,
             messages=messages,
@@ -365,15 +390,7 @@ def run_issue(issue_path: Path, model: str, resume: bool = False, hint: str | No
         if ok:
             log["passed"] = True
             break
-        messages += [
-            {"role": "assistant", "content": reply},
-            {
-                "role": "user",
-                "content": f"{edit_feedback(edit_errors)}"
-                f"Os testes falharam. Arquivos alterados: {files}\n"
-                f"Saída:\n{output}\nCorrija com blocos EDIT (ou FILE para arquivos novos).",
-            },
-        ]
+        changed = files
 
     log["seconds"] = round(time.time() - t0, 1)
     with open(ROOT / "docs/results.jsonl", "a") as f:

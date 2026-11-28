@@ -1,0 +1,52 @@
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.orders-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.orders-card__title {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-semibold);
+}
+
+.orders-card__date,
+.orders-card__estimate {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: var(--font-size-body-small);
+}
+
+.orders-card__status {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.orders-card__link,
+.orders-page__shop {
+  align-self: flex-start;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.orders-card__link:hover,
+.orders-page__shop:hover {
+  color: var(--color-primary-hover);
+}

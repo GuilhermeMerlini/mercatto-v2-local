@@ -53,8 +53,12 @@ O prompt de cada tentativa tem quatro partes:
 4. **ARQUIVOS EXISTENTES RELEVANTES**: os `context_files`, inteiros (inclusive o arquivo de
    testes da issue).
 
-O modelo responde com arquivos completos (`### FILE: caminho`), que o harness grava. Se os
-testes falharem, a saída deles volta para o modelo na tentativa seguinte.
+O modelo responde com arquivos completos (`### FILE: caminho`) ou edições
+(`### EDIT: caminho`), que o harness grava. Se os testes falharem, a tentativa seguinte começa
+do zero, sem o histórico da conversa: o prompt é montado de novo com os arquivos no estado atual
+(os `context_files` já com o que o modelo alterou, e os demais arquivos criados ou alterados numa
+seção "TRABALHO ANTERIOR") e só a saída dos testes da última tentativa. Assim o prompt tem o
+mesmo tamanho em todas as tentativas e não estoura a janela de contexto do modelo.
 
 **Proteções:** o modelo nunca escreve fora do projeto, em `backend/tests/`,
 `frontend/src/__tests__/`, `node_modules` ou em arquivos gerados (`schema.d.ts`, `openapi.json`,
