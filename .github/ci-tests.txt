@@ -17,3 +17,5 @@ tests/test_issue_12_payments_mock.py
 tests/test_issue_13_orders_checkout.py
 tests/test_issue_14_orders_manage.py
 tests/test_issue_19_seed.py
+tests/test_issue_15_reviews_create_list.py
+tests/test_issue_16_reviews_helpful.py

@@ -9,6 +9,7 @@ from app.core import config, db, errors
 from app.modules.cart.router import router as cart_router
 from app.modules.catalog.router import router as catalog_router
 from app.modules.orders.router import router as orders_router
+from app.modules.reviews.router import router as reviews_router
 from app.modules.search.router import router as search_router
 from app.modules.users.router import router as users_router
 
@@ -47,3 +48,4 @@ app.include_router(catalog_router)
 app.include_router(search_router)
 app.include_router(cart_router)
 app.include_router(orders_router)
+app.include_router(reviews_router)
