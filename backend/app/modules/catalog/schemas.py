@@ -3,6 +3,8 @@ from typing import Optional
 
 from pydantic import BaseModel, Field, validator
 
+from app.modules.catalog.related import RelatedReason
+
 
 class ProductIn(BaseModel):
     name: str = Field(..., max_length=255)
@@ -39,6 +41,16 @@ class ProductOut(BaseModel):
     average_rating: float
     review_count: int
     created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class RelatedProductOut(BaseModel):
+    product: ProductOut
+    score: float
+    primary_reason: RelatedReason | None
+    reasons: list[RelatedReason]
 
     class Config:
         from_attributes = True
