@@ -279,6 +279,8 @@ describe("pedido: nova tentativa de pagamento", () => {
     expect(group.getAllByRole("radio").map((r) => (r as HTMLInputElement).value)).toEqual(["CARD", "STORE", "GIFT"]);
     expect(group.getByRole("radio", { name: "Store credit" })).toBeChecked();
     await userEvent.click(group.getByRole("radio", { name: "Gift card" }));
+    expect(group.getByRole("radio", { name: "Gift card" })).toBeChecked();
+    expect(callsTo(fetchMock, "POST", "/api/orders/42/payment")).toHaveLength(0);
     await userEvent.click(retryButton()!);
     await waitFor(() => expect(callsTo(fetchMock, "POST", "/api/orders/42/payment")).toHaveLength(1));
     expect(bodyOf(callsTo(fetchMock, "POST", "/api/orders/42/payment")[0])).toEqual({ payment_method: "GIFT" });
