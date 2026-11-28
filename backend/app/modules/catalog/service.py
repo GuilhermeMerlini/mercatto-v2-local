@@ -2,11 +2,13 @@ from dataclasses import asdict, dataclass, fields, replace
 from datetime import datetime
 from typing import Optional
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.core.errors import ForbiddenError, InsufficientStockError, InvalidInputError, NotFoundError
+from app.modules.catalog import related
 from app.modules.catalog.models import Product
+from app.modules.catalog.related import RelatedReason  # noqa: F401
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,14 @@ class ProductView:
     average_rating: float
     review_count: int
     created_at: datetime
+
+
+@dataclass(frozen=True)
+class RelatedProduct:
+    product: ProductView
+    score: float
+    primary_reason: RelatedReason | None
+    reasons: list[RelatedReason]
 
 
 def _to_view(product: Product) -> ProductView:
@@ -114,6 +124,53 @@ def get_product(session: Session, product_id: int) -> ProductView:
 def find_product(session: Session, product_id: int) -> Optional[ProductView]:
     product = session.get(Product, product_id)
     return _to_view(product) if product else None
+
+
+def find_related(session: Session, product_id: int, limit: int = 6) -> list[RelatedProduct]:
+    current = get_product(session, product_id)
+    in_stock = Product.stock > 0
+
+    same_category = select(Product).where(
+        Product.category == current.category, in_stock, Product.id != current.id
+    ).order_by(Product.id).limit(200)
+    candidates = [_to_view(p) for p in session.execute(same_category).scalars().all()]
+
+    top_rating = session.execute(
+        select(func.max(Product.average_rating)).where(
+            Product.category == current.category, Product.review_count > 0
+        )
+    ).scalar_one_or_none()
+    scored = [related.score(current, c, top_rating) for c in candidates]
+
+    # outras categorias só completam a lista, e só com marca ou nome em comum
+    if len(candidates) < limit:
+        other = select(Product).where(Product.category != current.category, in_stock).order_by(Product.id)
+        queries = []
+        if related.is_real_brand(current.brand):
+            queries.append(other.where(func.lower(func.trim(Product.brand)) == current.brand.strip().lower()))
+        tokens = related.longest_name_tokens(current.name, 3)
+        if tokens:
+            queries.append(other.where(or_(*[Product.name.ilike(f"%{t}%") for t in tokens])))
+        seen: set[int] = set()
+        for query in queries:
+            for product in session.execute(query.limit(50)).scalars().all():
+                if product.id in seen:
+                    continue
+                seen.add(product.id)
+                result = related.score(current, _to_view(product), top_rating)
+                if RelatedReason.SAME_BRAND in result.reasons or RelatedReason.SIMILAR_NAME in result.reasons:
+                    scored.append(result)
+
+    scored.sort(key=related.sort_key)
+    return [
+        RelatedProduct(
+            product=s.product,
+            score=round(s.score, 3),
+            primary_reason=s.reasons[0] if s.reasons else None,
+            reasons=s.reasons,
+        )
+        for s in scored[:limit]
+    ]
 
 
 def list_products(

@@ -5,7 +5,7 @@ from app.core.db import get_session
 from app.core.deps import AuthUser, get_current_user
 from app.core.pagination import Page
 from app.modules.catalog import service
-from app.modules.catalog.schemas import ProductIn, ProductOut
+from app.modules.catalog.schemas import ProductIn, ProductOut, RelatedProductOut
 
 router = APIRouter(prefix="/api/catalog")
 
@@ -88,3 +88,12 @@ def delete_product(
 ):
     current_user.require_role("SELLER")
     service.delete_product(session, product_id, current_user.id)
+
+
+@router.get("/products/{product_id}/related", response_model=list[RelatedProductOut])
+def get_related_products(
+    product_id: int,
+    limit: int = Query(6, ge=1, le=20),
+    session: Session = Depends(get_session),
+):
+    return service.find_related(session, product_id, limit)

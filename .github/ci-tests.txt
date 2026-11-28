@@ -19,3 +19,4 @@ tests/test_issue_14_orders_manage.py
 tests/test_issue_19_seed.py
 tests/test_issue_15_reviews_create_list.py
 tests/test_issue_16_reviews_helpful.py
+tests/test_issue_18_catalog_related.py
