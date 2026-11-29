@@ -21,3 +21,5 @@ tests/test_issue_15_reviews_create_list.py
 tests/test_issue_16_reviews_helpful.py
 tests/test_issue_18_catalog_related.py
 tests/test_issue_17_sellers_dashboard.py
+tests/test_issue_20_architecture.py
+tests/test_issue_21_integration_flow.py
