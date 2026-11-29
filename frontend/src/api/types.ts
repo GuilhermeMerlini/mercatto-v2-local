@@ -11,3 +11,6 @@ export type Address = components["schemas"]["AddressIn"];
 export type Order = components["schemas"]["OrderOut"];
 export type Review = components["schemas"]["ReviewView"];
 export type RelatedProduct = components["schemas"]["RelatedProductOut"];
+export type SellerProductPage = components["schemas"]["Page_SellerProductOut_"];
+export type SellerOrder = components["schemas"]["SellerOrderOut"];
+export type SellerMetrics = components["schemas"]["SellerMetricsOut"];
