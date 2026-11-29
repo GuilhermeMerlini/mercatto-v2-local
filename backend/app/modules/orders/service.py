@@ -97,7 +97,8 @@ def list_by_buyer(session: Session, buyer_id: int) -> list[OrderView]:
 
 
 def list_by_seller(session: Session, seller_id: int) -> list[OrderView]:
-    stmt = select(Order).where(Order.id.in_(select(OrderItem.order_id).where(OrderItem.seller_id == seller_id).distinct())).order_by(Order.created_at.desc(), Order.id.desc())
+    seller_orders = select(OrderItem.order_id).where(OrderItem.seller_id == seller_id).distinct()
+    stmt = select(Order).where(Order.id.in_(seller_orders)).order_by(Order.created_at.desc(), Order.id.desc())
     orders = session.execute(stmt).scalars().all()
     return [_order_to_view(session, order) for order in orders]
 
@@ -432,7 +433,9 @@ def retry_payment(session: Session, order_id: int, buyer_id: int, payment_method
     return _order_to_view(session, order)
 
 
-def advance_fulfillment(session: Session, order_id: int, seller_id: int, target: FulfillmentStatus) -> OrderView:
+def advance_fulfillment(
+    session: Session, order_id: int, seller_id: int, target: FulfillmentStatus
+) -> OrderView:
     # Verificar se o pedido existe
     stmt = select(Order).where(Order.id == order_id)
     order = session.execute(stmt).scalar_one_or_none()

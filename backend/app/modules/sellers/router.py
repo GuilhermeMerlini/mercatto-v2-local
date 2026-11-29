@@ -3,8 +3,9 @@ from typing import List
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.core.deps import AuthUser, get_current_user
 from app.core.db import get_session
+from app.core.deps import AuthUser, get_current_user
+from app.core.pagination import Page
 from app.modules.sellers import service
 from app.modules.sellers.schemas import (
     FulfillmentIn,
@@ -12,8 +13,6 @@ from app.modules.sellers.schemas import (
     SellerOrderOut,
     SellerProductOut,
 )
-from app.core.pagination import Page
-
 
 router = APIRouter(prefix="/api/sellers")
 

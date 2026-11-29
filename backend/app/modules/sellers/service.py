@@ -33,7 +33,9 @@ class SellerMetrics:
     low_stock_products: List[catalog.ProductView]
 
 
-def get_inventory(session: Session, seller_id: int, page: int, page_size: int) -> tuple[List[catalog.ProductView], int]:
+def get_inventory(
+    session: Session, seller_id: int, page: int, page_size: int
+) -> tuple[List[catalog.ProductView], int]:
     return catalog.list_by_seller(session, seller_id, page, page_size)
 
 

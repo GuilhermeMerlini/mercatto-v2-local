@@ -3,8 +3,6 @@ from typing import List, Literal
 
 from pydantic import BaseModel
 
-from app.core.pagination import Page
-
 
 class SellerProductOut(BaseModel):
     id: int
