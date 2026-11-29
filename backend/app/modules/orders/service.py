@@ -96,6 +96,12 @@ def list_by_buyer(session: Session, buyer_id: int) -> list[OrderView]:
     return [_order_to_view(session, order) for order in orders]
 
 
+def list_by_seller(session: Session, seller_id: int) -> list[OrderView]:
+    stmt = select(Order).where(Order.id.in_(select(OrderItem.order_id).where(OrderItem.seller_id == seller_id).distinct())).order_by(Order.created_at.desc(), Order.id.desc())
+    orders = session.execute(stmt).scalars().all()
+    return [_order_to_view(session, order) for order in orders]
+
+
 def update_shipping_address(session: Session, order_id: int, buyer_id: int, address: Address) -> OrderView:
     order = _get_owned(session, order_id, buyer_id)
     if order.status == OrderStatus.CANCELLED:
@@ -424,3 +430,53 @@ def retry_payment(session: Session, order_id: int, buyer_id: int, payment_method
     session.commit()
     session.refresh(order)
     return _order_to_view(session, order)
+
+
+def advance_fulfillment(session: Session, order_id: int, seller_id: int, target: FulfillmentStatus) -> OrderView:
+    # Verificar se o pedido existe
+    stmt = select(Order).where(Order.id == order_id)
+    order = session.execute(stmt).scalar_one_or_none()
+    if not order:
+        raise NotFoundError("Order not found")
+
+    # Verificar se o vendedor tem itens no pedido
+    stmt = select(OrderItem).where(OrderItem.order_id == order_id, OrderItem.seller_id == seller_id)
+    items = session.execute(stmt).scalars().all()
+    if not items:
+        raise ForbiddenError("Seller has no items in this order")
+
+    # Verificar se o pedido está pago
+    if order.status != OrderStatus.PAID:
+        raise ConflictError("Order must be paid to advance fulfillment")
+
+    # Verificar se o próximo status é válido
+    current_status = order.fulfillment_status
+    valid_next_status = {
+        FulfillmentStatus.NOT_SHIPPED: FulfillmentStatus.SHIPPED,
+        FulfillmentStatus.SHIPPED: FulfillmentStatus.OUT_FOR_DELIVERY,
+        FulfillmentStatus.OUT_FOR_DELIVERY: FulfillmentStatus.DELIVERED,
+    }
+    if target not in valid_next_status.values():
+        raise ConflictError("Invalid fulfillment status transition")
+
+    # Verificar se o status é o próximo correto
+    if target != valid_next_status.get(current_status):
+        raise ConflictError("Invalid fulfillment status transition")
+
+    # Atualizar o status do pedido
+    update_data = {"fulfillment_status": target}
+    if target == FulfillmentStatus.SHIPPED:
+        update_data["shipped_at"] = utcnow()
+    elif target == FulfillmentStatus.OUT_FOR_DELIVERY:
+        update_data["out_for_delivery_at"] = utcnow()
+    elif target == FulfillmentStatus.DELIVERED:
+        update_data["delivered_at"] = utcnow()
+
+    stmt = update(Order).where(Order.id == order_id).values(**update_data)
+    session.execute(stmt)
+    session.commit()
+
+    # Recarregar o pedido para retornar o valor atualizado
+    stmt = select(Order).where(Order.id == order_id)
+    updated_order = session.execute(stmt).scalar_one()
+    return _order_to_view(session, updated_order)
