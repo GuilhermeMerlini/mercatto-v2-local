@@ -48,8 +48,15 @@ def _to_view(session: Session, review: Review) -> ReviewView:
 
 
 def create_review(
-    session: Session, product_id: int, author_id: int, stars: int, title: str, text: str | None = None
+    session: Session,
+    product_id: int,
+    author_id: int,
+    stars: int,
+    title: str,
+    text: str | None = None,
+    created_at: datetime | None = None,
 ) -> ReviewView:
+    """`created_at` só é passado pelo seed, para espalhar as datas; a API usa a hora atual."""
     if stars < 1 or stars > 5:
         raise InvalidInputError("Stars must be between 1 and 5")
     if not title or not title.strip():
@@ -58,6 +65,8 @@ def create_review(
     get_product(session, product_id)  # NotFoundError se o produto não existe
 
     review = Review(product_id=product_id, author_id=author_id, stars=stars, title=title.strip(), text=text)
+    if created_at is not None:
+        review.created_at = created_at
     session.add(review)
     session.commit()
     session.refresh(review)

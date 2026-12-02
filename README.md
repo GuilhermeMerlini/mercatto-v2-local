@@ -257,12 +257,18 @@ Depois que as issues de backend estiverem prontas:
 
 ```bash
 cd backend
-python -m app.seed                          # issue 19: 3 usuários + até 500 produtos
+python -m app.seed                          # issue 19: 3 usuários + até 500 produtos; depois, reviews de exemplo
 uvicorn app.main:app --reload               # API em http://localhost:8000, docs em /docs
 ```
 
 Usuários do seed (senha `mercatto123`): `seller1@mercatto.dev`, `seller2@mercatto.dev` e
 `buyer@mercatto.dev`.
+
+O seed também cria 8 avaliadores (`reviewer1@mercatto.dev` a `reviewer8@mercatto.dev`, mesma senha) e
+de 1 a 6 reviews por produto, com datas espalhadas no último ano. A exceção é o
+"Women's Classic Ultra Mini Fashion Boot", que fica **sem reviews** para demonstrar ao vivo a nota e a
+média mudando. Cada parte só roda uma vez: num banco com o seed antigo, rodar de novo acrescenta só as
+reviews. Para recomeçar do zero, apague o `backend/mercatto.db` antes.
 
 Depois das issues de front:
 
