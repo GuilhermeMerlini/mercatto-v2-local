@@ -1,19 +1,20 @@
 :root {
   /* Cores */
-  --color-primary: #1d4e8c;
-  --color-primary-hover: #1e3a8a;
-  --color-on-primary: #ffffff;
-  --color-secondary: #d97706;
-  --color-background: #fafafa;
-  --color-surface: #ffffff;
-  --color-error: #dc2626;
-  --color-success: #15803d;
-  --color-border: #8b8f97;
-  --color-text: #1f2937;
-  --color-text-light: #6b7280;
+  --color-primary: #5c3a21;
+  --color-primary-hover: #3e2716;
+  --color-on-primary: #fffdf9;
+  --color-secondary: #b5651d;
+  --color-background: #f4ecdf;
+  --color-surface: #fffdf9;
+  --color-error: #a63d29;
+  --color-success: #2e6b30;
+  --color-border: #8c8275;
+  --color-text: #2c241b;
+  --color-text-light: #5c534a;
 
   /* Tipografia */
   --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-display: 'Alfa Slab One', 'Impact', sans-serif;
   --font-size-h1: 2.25rem;
   --font-size-h2: 1.875rem;
   --font-size-h3: 1.5rem;
@@ -46,9 +47,9 @@
   --radius-large: 0.75rem;
 
   /* Sombras */
-  --shadow-small: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-small: 0 1px 3px 0 rgba(44, 36, 27, 0.15);
+  --shadow-medium: 0 4px 8px -2px rgba(44, 36, 27, 0.2), 0 2px 4px -1px rgba(44, 36, 27, 0.1);
+  --shadow-large: 0 10px 20px -5px rgba(44, 36, 27, 0.25), 0 4px 10px -2px rgba(44, 36, 27, 0.15);
 
   /* Transições */
   --transition: 0.2s ease-in-out;

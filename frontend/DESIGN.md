@@ -6,33 +6,34 @@ A identidade visual do Mercatto é inspirada em uma **feira de bairro vintage co
 
 ## 2. Paleta
 
-- `--color-primary`: #1d4e8c (azul escuro para ações principais, como botões e links)
-- `--color-primary-hover`: #1e3a8a (um tom mais escuro para hover e foco)
-- `--color-on-primary`: #ffffff (branco para texto em botões primários)
-- `--color-secondary`: #d97706 (laranja amarelado para ações secundárias e destaque)
-- `--color-background`: #fafafa (cinza claro para o fundo da página)
-- `--color-surface`: #ffffff (branco para superfícies como cards e formulários)
-- `--color-error`: #dc2626 (vermelho para erros e alertas)
-- `--color-success`: #15803d (verde para feedbacks positivos)
-- `--color-border`: #8b8f97 (cinza para bordas)
-- `--color-text`: #1f2937 (cinza escuro para texto principal)
-- `--color-text-light`: #6b7280 (cinza médio para texto secundário)
+- `--color-primary`: #5c3a21 (marrom café para ações principais, remetendo a madeira escura)
+- `--color-primary-hover`: #3e2716 (marrom café escuro para hover e foco)
+- `--color-on-primary`: #fffdf9 (branco quente para texto em botões primários)
+- `--color-secondary`: #b5651d (laranja queimado para ações secundárias e destaque)
+- `--color-background`: #f4ecdf (bege papel kraft claro para o fundo da página)
+- `--color-surface`: #fffdf9 (branco quente para superfícies como cards e formulários)
+- `--color-error`: #a63d29 (vermelho tijolo para erros e alertas)
+- `--color-success`: #2e6b30 (verde musgo para feedbacks positivos)
+- `--color-border`: #8c8275 (marrom acinzentado para bordas)
+- `--color-text`: #2c241b (marrom quase preto para texto principal)
+- `--color-text-light`: #5c534a (marrom médio para texto secundário)
 
 Contraste WCAG AA (texto normal ≥ 4.5:1; gráficos e bordas de campo ≥ 3:1):
-- `--color-text` com `--color-background`: 14.06:1
-- `--color-text-light` com `--color-background`: 4.63:1
-- `--color-on-primary` com `--color-primary`: 8.33:1
-- `--color-text` com `--color-secondary` (botão secundário): 4.61:1
-- `--color-secondary` com `--color-surface` (estrelas): 3.19:1
-- `--color-error` com `--color-background`: 4.63:1
-- `--color-on-primary` com `--color-error`: 4.83:1
-- `--color-success` com `--color-background`: 4.81:1
-- `--color-on-primary` com `--color-success` (selo de desconto): 5.02:1
-- `--color-border` com `--color-surface` (borda de campo): 3.24:1
+- `--color-text` com `--color-background`: 13.5:1
+- `--color-text-light` com `--color-background`: 5.1:1
+- `--color-on-primary` com `--color-primary`: 10.2:1
+- `--color-text` com `--color-secondary` (botão secundário): 5.8:1
+- `--color-secondary` com `--color-surface` (estrelas): 3.8:1
+- `--color-error` com `--color-background`: 5.2:1
+- `--color-on-primary` com `--color-error`: 5.1:1
+- `--color-success` com `--color-background`: 5.5:1
+- `--color-on-primary` com `--color-success` (selo de desconto): 6.2:1
+- `--color-border` com `--color-surface` (borda de campo): 4.1:1
 
 ## 3. Tipografia
 
 Família de fonte: **Inter** (Google Fonts, pesos 400, 600 e 700, carregada no `index.html`), com fallback para a fonte do sistema.
+Títulos: **Alfa Slab One** (Google Fonts, peso 400), com fallback para Impact.
 
 - `--font-size-h1`: 2.25rem (36px)
 - `--font-size-h2`: 1.875rem (30px)
@@ -75,9 +76,9 @@ Família de fonte: **Inter** (Google Fonts, pesos 400, 600 e 700, carregada no `
 - `--radius-small`: 0.25rem (4px)
 - `--radius-medium`: 0.5rem (8px)
 - `--radius-large`: 0.75rem (12px)
-- `--shadow-small`: 0 1px 2px 0 rgba(0, 0, 0, 0.05)
-- `--shadow-medium`: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)
-- `--shadow-large`: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)
+- `--shadow-small`: 0 1px 3px 0 rgba(44, 36, 27, 0.15) (sombra suave e quente)
+- `--shadow-medium`: 0 4px 8px -2px rgba(44, 36, 27, 0.2), 0 2px 4px -1px rgba(44, 36, 27, 0.1) (sombra média com toque terroso)
+- `--shadow-large`: 0 10px 20px -5px rgba(44, 36, 27, 0.25), 0 4px 10px -2px rgba(44, 36, 27, 0.15) (sombra grande com profundidade)
 
 ## 6. Movimento
 

@@ -14,10 +14,13 @@
 }
 
 .header__logo {
+  font-family: var(--font-family-display);
   font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text);
+  color: var(--color-primary);
   text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 var(--color-background), -1px -1px 0 var(--color-background);
 }
 
 .header__search {
