@@ -106,7 +106,7 @@ export default function Cart() {
         </ul>
       ) : (
         <EmptyState title="Your cart is empty">
-          <Link to="/" className="cart-page__continue">
+          <Link to="/" className="btn btn--secondary cart-page__continue">
             Continue shopping
           </Link>
         </EmptyState>

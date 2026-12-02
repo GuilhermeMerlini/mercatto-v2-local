@@ -2,7 +2,7 @@
   display: inline-block;
   width: 1rem;
   height: 1rem;
-  border: 2px solid var(--color-primary);
+  border: calc(var(--border-width) * 2) solid var(--color-primary);
   border-top-color: transparent;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;

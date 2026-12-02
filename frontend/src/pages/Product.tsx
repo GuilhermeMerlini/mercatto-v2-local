@@ -154,39 +154,41 @@ const Product: FC = () => {
     <div className="product-page">
       <Card as="article" className="product-page__card">
         {image_url && <img src={image_url} alt={name} className="product-image" />}
-        <h1 className="product-name">{name}</h1>
-        {brand && <div className="product-brand">{brand}</div>}
-        {review_count > 0 && <StarRating value={average_rating} count={review_count} />}
-        <Price cents={price_cents} listCents={list_price_cents} />
-        {description && <p className="product-description">{description}</p>}
-        {hasDetails && (
-          <dl className="product-details">
-            {model_number && (
-              <>
-                <dt className="product-detail-label">Model</dt>
-                <dd className="product-detail-value">{model_number}</dd>
-              </>
-            )}
-            {hasWarranty && (
-              <>
-                <dt className="product-detail-label">Warranty</dt>
-                <dd className="product-detail-value">{warranty_months} months</dd>
-              </>
-            )}
-          </dl>
-        )}
-        <div className="product-availability">
-          {stock === 0 ? (
-            <span className="product-out-of-stock">Out of stock</span>
-          ) : (
-            <>
-              <span className="product-in-stock">In stock</span>
-              {lowStock && <span className="product-low-stock">Only {stock} left</span>}
-            </>
+        <div className="product-page__info">
+          <h1 className="product-name">{name}</h1>
+          {brand && <div className="product-brand">{brand}</div>}
+          {review_count > 0 && <StarRating value={average_rating} count={review_count} />}
+          <Price cents={price_cents} listCents={list_price_cents} />
+          {description && <p className="product-description">{description}</p>}
+          {hasDetails && (
+            <dl className="product-details">
+              {model_number && (
+                <>
+                  <dt className="product-detail-label">Model</dt>
+                  <dd className="product-detail-value">{model_number}</dd>
+                </>
+              )}
+              {hasWarranty && (
+                <>
+                  <dt className="product-detail-label">Warranty</dt>
+                  <dd className="product-detail-value">{warranty_months} months</dd>
+                </>
+              )}
+            </dl>
           )}
-        </div>
-        <div data-slot="buy-box">
-          <BuyBox key={product.id} product={product} />
+          <div className="product-availability">
+            {stock === 0 ? (
+              <span className="product-out-of-stock">Out of stock</span>
+            ) : (
+              <>
+                <span className="product-in-stock">In stock</span>
+                {lowStock && <span className="product-low-stock">Only {stock} left</span>}
+              </>
+            )}
+          </div>
+          <div data-slot="buy-box" className="product-buy-box">
+            <BuyBox key={product.id} product={product} />
+          </div>
         </div>
       </Card>
       <RelatedProducts productId={product.id} />

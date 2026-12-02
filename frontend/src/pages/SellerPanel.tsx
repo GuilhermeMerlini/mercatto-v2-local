@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { Button, Card, EmptyState, ErrorMessage, Spinner } from "../components/ui";
 import { formatCents } from "../lib/money";
@@ -9,6 +9,12 @@ import { api, ApiError } from "../api/client";
 import { SellerProducts } from "../components/seller/SellerProducts";
 import type { SellerMetrics, SellerOrder, Order } from "../api/types";
 import "./SellerPanel.css";
+
+function statusClass(order: { status: string; fulfillment_status: string }): string {
+  if (order.fulfillment_status === "DELIVERED") return "seller-status--success";
+  if (order.status === "FAILED" || order.status === "CANCELLED") return "seller-status--error";
+  return "seller-status--info";
+}
 
 const TABS = [
   { key: "overview", label: "Overview" },
@@ -62,8 +68,18 @@ function Overview({ sellerId }: { sellerId: number }) {
         {metrics.low_stock_products.length > 0 ? (
           <ul className="seller-low-stock-list">
             {metrics.low_stock_products.map((product) => (
-              <li key={product.id}>
-                {product.name} - Stock: {product.stock}
+              <li key={product.id} className="seller-low-stock-item">
+                {product.image_url && (
+                  <img
+                    src={product.image_url}
+                    alt=""
+                    className="seller-low-stock-item__image"
+                  />
+                )}
+                <Link to={`/products/${product.id}`} className="seller-low-stock-item__name" title={product.name}>
+                  {product.name}
+                </Link>
+                <span className="seller-low-stock-item__stock">Stock: {product.stock}</span>
               </li>
             ))}
           </ul>
@@ -120,7 +136,11 @@ function Orders({ sellerId }: { sellerId: number }) {
               ))}
             </ul>
             <p>Subtotal: {formatCents(order.subtotal_cents)}</p>
-            <p>{orderStatusText(order as Pick<Order, "status" | "fulfillment_status">)}</p>
+            <p>
+              <span className={`seller-status ${statusClass(order)}`}>
+                {orderStatusText(order as Pick<Order, "status" | "fulfillment_status">)}
+              </span>
+            </p>
             {next && (
               <Button variant="primary" onClick={() => advance(order.id, next.status)}>
                 {next.label}

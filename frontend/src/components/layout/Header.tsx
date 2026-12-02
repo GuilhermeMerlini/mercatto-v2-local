@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { useCart } from "../../cart/CartContext";
 import { Button } from "../ui/Button";
@@ -10,7 +10,15 @@ export function Header() {
   const { user, logout } = useAuth();
   const { cart } = useCart();
   const navigate = useNavigate();
-  const [query, setQuery] = useState("");
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  // Na página de busca, o campo mostra o termo buscado; nas outras, fica vazio.
+  const urlQuery = location.pathname === "/search" ? searchParams.get("q") ?? "" : "";
+  const [query, setQuery] = useState(urlQuery);
+
+  useEffect(() => {
+    setQuery(urlQuery);
+  }, [urlQuery]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,9 +39,10 @@ export function Header() {
       <form className="header__search" role="search" onSubmit={handleSubmit}>
         <Input
           label="Search products"
+          hideLabel
+          placeholder="Search products"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="header__search-input"
         />
         <Button type="submit" variant="primary">Search</Button>
       </form>

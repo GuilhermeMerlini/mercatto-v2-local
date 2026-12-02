@@ -15,9 +15,11 @@
   border: none;
   background: none;
   cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-light);
-  border-bottom: 2px solid transparent;
+  border-bottom: calc(var(--border-width) * 2) solid transparent;
 }
 
 .seller-tabs button[aria-selected="true"] {
@@ -26,14 +28,23 @@
 }
 
 .seller-tabpanel {
-  min-height: 300px;
+  min-height: calc(var(--card-image-height) * 1.5);
 }
 
 .seller-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
+}
+
+/* Cada par Revenue / Orders received vira um card de métrica. */
+.seller-metrics > div {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-small);
 }
 
 .seller-metrics dt {
@@ -53,12 +64,63 @@
   margin: 0;
 }
 
-.seller-low-stock-list li {
-  margin-bottom: var(--spacing-sm);
+.seller-low-stock-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.seller-low-stock-item__image {
+  width: var(--table-image-size);
+  height: var(--table-image-size);
+  flex-shrink: 0;
+  object-fit: contain;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-small);
+}
+
+.seller-low-stock-item__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seller-low-stock-item__stock {
+  flex-shrink: 0;
+  font-weight: var(--font-weight-semibold);
 }
 
 .seller-orders-list {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
+}
+
+.seller-status {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.seller-status--success {
+  background-color: var(--color-success);
+  color: var(--color-on-primary);
+}
+
+.seller-status--error {
+  background-color: var(--color-error);
+  color: var(--color-on-primary);
+}
+
+.seller-status--info {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
 }

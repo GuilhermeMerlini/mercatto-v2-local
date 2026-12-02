@@ -1,6 +1,5 @@
 .related-section {
-  margin-top: var(--spacing-lg);
-  padding: var(--spacing-md);
+  margin: 0;
 }
 
 .related-section__heading {
@@ -15,14 +14,13 @@
   gap: var(--spacing-md);
 }
 
-.related-product-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
 .related-product-reason {
-  font-size: var(--font-size-body-small);
-  color: var(--color-text-light);
+  align-self: flex-start;
   margin: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: var(--font-size-caption);
 }

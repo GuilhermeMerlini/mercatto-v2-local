@@ -210,31 +210,42 @@ export function SellerProducts({ sellerId }: { sellerId: number }) {
   return (
     <div className="seller-products">
       <Button onClick={handleNewProduct}>New product</Button>
-      <table>
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th>Rating</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map(product => (
-            <tr key={product.id}>
-              <td>{product.name}</td>
-              <td>{formatCents(product.price_cents)}</td>
-              <td>{product.stock}</td>
-              <td>{product.average_rating.toFixed(1)}</td>
-              <td>
-                <Button variant="ghost" onClick={() => handleEditProduct(product)}>Edit</Button>
-                <Button variant="ghost" onClick={() => handleDeleteConfirm(product.id)}>Delete</Button>
-              </td>
+      <div className="seller-products__table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Rating</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {products.map(product => (
+              <tr key={product.id}>
+                <td>
+                  <div className="seller-products__product">
+                    {product.image_url && (
+                      <img src={product.image_url} alt="" className="seller-products__image" />
+                    )}
+                    <span className="seller-products__name" title={product.name}>{product.name}</span>
+                  </div>
+                </td>
+                <td>{formatCents(product.price_cents)}</td>
+                <td>{product.stock}</td>
+                <td>{product.average_rating.toFixed(1)}</td>
+                <td>
+                  <div className="seller-products__actions">
+                    <Button variant="ghost" onClick={() => handleEditProduct(product)}>Edit</Button>
+                    <Button variant="ghost" onClick={() => handleDeleteConfirm(product.id)}>Delete</Button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Pagination page={page} total={total} pageSize={10} onChange={handlePageChange} />
     </div>
   );

@@ -4,6 +4,11 @@
   gap: var(--spacing-md);
 }
 
+/* "New product" no tamanho do texto, não na largura toda. */
+.seller-products > .btn {
+  align-self: flex-start;
+}
+
 .seller-products-form {
   display: flex;
   flex-direction: column;
@@ -74,6 +79,38 @@
   background-color: var(--color-background);
 }
 
-.seller-products button {
-  margin: 0 var(--spacing-xs);
+/* A tabela rola dentro do próprio contêiner no celular, sem alargar a página. */
+.seller-products__table-wrapper {
+  overflow-x: auto;
+}
+
+.seller-products__product {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.seller-products__image {
+  width: var(--table-image-size);
+  height: var(--table-image-size);
+  flex-shrink: 0;
+  object-fit: contain;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-small);
+}
+
+/* Nome em no máximo 2 linhas; o nome inteiro fica no title. */
+.seller-products__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-width: calc(var(--card-min-width) * 0.75);
+}
+
+.seller-products__actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  white-space: nowrap;
 }

@@ -59,14 +59,13 @@ export function RelatedProducts({ productId }: RelatedProductsProps) {
       <h2 id="related-products-heading" className="related-section__heading">Related products</h2>
       <div className="related-products-grid">
         {related.map((item) => (
-          <div key={item.product.id} className="related-product-card">
-            <ProductCard product={item.product} />
+          <ProductCard key={item.product.id} product={item.product}>
             {item.primary_reason && (
               <p className="related-product-reason">
                 {REASON_TRANSLATIONS[item.primary_reason] || item.primary_reason}
               </p>
             )}
-          </div>
+          </ProductCard>
         ))}
       </div>
     </section>
