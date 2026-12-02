@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../api/types";
 import { Price } from "./ui/Price";
 import { StarRating } from "./ui/StarRating";
 import "./ProductCard.css";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, children }: { product: Product; children?: ReactNode }) {
   return (
     <article className="product-card">
       {product.image_url ? (
@@ -31,6 +32,7 @@ export function ProductCard({ product }: { product: Product }) {
       {product.stock === 0 && (
         <div className="product-card__out-of-stock">Out of stock</div>
       )}
+      {children}
     </article>
   );
 }

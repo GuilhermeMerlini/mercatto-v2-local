@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { Button, Card, EmptyState, ErrorMessage, Spinner } from "../components/ui";
 import { formatCents } from "../lib/money";
@@ -69,9 +69,16 @@ function Overview({ sellerId }: { sellerId: number }) {
           <ul className="seller-low-stock-list">
             {metrics.low_stock_products.map((product) => (
               <li key={product.id} className="seller-low-stock-item">
-                <span className="seller-low-stock-item__name" title={product.name}>
+                {product.image_url && (
+                  <img
+                    src={product.image_url}
+                    alt=""
+                    className="seller-low-stock-item__image"
+                  />
+                )}
+                <Link to={`/products/${product.id}`} className="seller-low-stock-item__name" title={product.name}>
                   {product.name}
-                </span>
+                </Link>
                 <span className="seller-low-stock-item__stock">Stock: {product.stock}</span>
               </li>
             ))}
