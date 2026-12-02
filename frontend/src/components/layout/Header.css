@@ -1,8 +1,8 @@
 .header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand search user";
+  gap: var(--spacing-md) var(--spacing-lg);
   align-items: center;
   padding: var(--spacing-md) var(--spacing-lg);
   background-color: var(--color-surface);
@@ -10,7 +10,7 @@
 }
 
 .header__brand {
-  flex: 1;
+  grid-area: brand;
 }
 
 .header__logo {
@@ -21,21 +21,32 @@
 }
 
 .header__search {
-  flex: 2 1 16rem;
+  grid-area: search;
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
+  width: 100%;
+  max-width: var(--header-search-max-width);
+  min-width: 0;
 }
 
-.header__search-input {
+/* A <div> do Input precisa crescer e poder encolher; o botão não encolhe. */
+.header__search .input-wrapper {
   flex: 1;
+  min-width: 0;
+}
+
+.header__search .btn {
+  flex-shrink: 0;
 }
 
 .header__user {
+  grid-area: user;
   display: flex;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--spacing-md);
+  white-space: nowrap;
 }
 
 .header__user-name {
@@ -64,4 +75,35 @@
   color: var(--color-on-primary);
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
+}
+
+/* Celular: logo e links na primeira linha, busca na segunda. */
+@media (max-width: 40rem) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand search"
+      "user user";
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .header__search {
+    max-width: none;
+  }
+
+  /* Os links rolam dentro deles mesmos, sem alargar a página. */
+  .header__user {
+    justify-content: flex-start;
+    min-width: 0;
+    overflow-x: auto;
+    gap: var(--spacing-sm);
+  }
+
+  .header__user-name {
+    display: none;
+  }
+
+  .header__logo {
+    font-size: var(--font-size-h3);
+  }
 }

@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="product-card">
       {product.image_url ? (
-        <Link to={`/products/${product.id}`}>
+        <Link to={`/products/${product.id}`} className="product-card__image-link">
           <img
             src={product.image_url}
             alt={product.name}
@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
       ) : (
         <div className="product-card__placeholder" aria-hidden="true" />
       )}
-      <Link to={`/products/${product.id}`} className="product-card__name">
+      <Link to={`/products/${product.id}`} className="product-card__name" title={product.name}>
         {product.name}
       </Link>
       <Price cents={product.price_cents} listCents={product.list_price_cents} />

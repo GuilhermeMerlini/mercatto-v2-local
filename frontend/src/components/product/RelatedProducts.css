@@ -1,6 +1,5 @@
 .related-section {
-  margin-top: var(--spacing-lg);
-  padding: var(--spacing-md);
+  margin: 0;
 }
 
 .related-section__heading {

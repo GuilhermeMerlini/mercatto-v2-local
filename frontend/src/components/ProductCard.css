@@ -16,8 +16,13 @@
 .product-card__image {
   width: 100%;
   height: var(--card-image-height);
-  object-fit: cover;
+  object-fit: contain;
+  background-color: var(--color-surface);
   border-radius: var(--radius-medium);
+}
+
+.product-card__image-link {
+  display: block;
 }
 
 .product-card__placeholder {
@@ -28,12 +33,19 @@
   background-color: var(--color-background);
 }
 
+/* No máximo 2 linhas, sempre com a altura de 2: o preço fica na mesma altura em todos os cards. */
 .product-card__name {
-  font-size: var(--font-size-body-large);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2em * var(--line-height-body));
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
   text-decoration: none;
-  flex-grow: 1;
 }
 
 .product-card__name:hover {

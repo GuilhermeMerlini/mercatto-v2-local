@@ -61,6 +61,10 @@
   --border-width: 1px;
   --form-max-width: 30rem;
   --cart-image-size: 5rem;
+  --header-search-max-width: 36rem;
+  --product-image-max-height: 28rem;
+  --table-image-size: 3rem;
+  --filter-min-width: 12rem;
 
   /* Foco */
   --focus-outline: 2px solid var(--color-primary);

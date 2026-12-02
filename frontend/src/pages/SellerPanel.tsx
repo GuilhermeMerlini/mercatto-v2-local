@@ -62,8 +62,11 @@ function Overview({ sellerId }: { sellerId: number }) {
         {metrics.low_stock_products.length > 0 ? (
           <ul className="seller-low-stock-list">
             {metrics.low_stock_products.map((product) => (
-              <li key={product.id}>
-                {product.name} - Stock: {product.stock}
+              <li key={product.id} className="seller-low-stock-item">
+                <span className="seller-low-stock-item__name" title={product.name}>
+                  {product.name}
+                </span>
+                <span className="seller-low-stock-item__stock">Stock: {product.stock}</span>
               </li>
             ))}
           </ul>

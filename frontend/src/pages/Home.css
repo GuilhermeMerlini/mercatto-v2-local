@@ -4,10 +4,12 @@
   padding: var(--spacing-lg) 0;
 }
 
+/* Uma faixa só, com rolagem horizontal, em vez de várias linhas de botões. */
 .home__categories {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-sm);
   margin-bottom: var(--spacing-xl);
 }
 
@@ -20,6 +22,8 @@
   font-size: var(--font-size-body);
   transition: var(--transition);
   border: var(--border-width) solid var(--color-border);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .home__category-link:hover {

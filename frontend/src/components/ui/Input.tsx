@@ -6,17 +6,19 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   /** Dica fixa abaixo do campo (ex.: regra da senha). O erro, quando há, substitui a dica na descrição acessível. */
   hint?: string;
+  /** Esconde o rótulo na tela, mas ele continua sendo lido pelo leitor de tela. */
+  hideLabel?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, hint, className, ...props }, ref) => {
+  ({ label, error, hint, hideLabel, className, ...props }, ref) => {
     const id = useId();
     const errorId = error ? `${id}-error` : undefined;
     const hintId = hint ? `${id}-hint` : undefined;
 
     return (
       <div className="input-wrapper">
-        <label htmlFor={id} className="input-label">
+        <label htmlFor={id} className={`input-label${hideLabel ? " visually-hidden" : ""}`}>
           {label}
         </label>
         <input
