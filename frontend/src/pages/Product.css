@@ -109,6 +109,13 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.product-buy-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
 .product-added-to-cart__link {
   margin-left: var(--spacing-xs);
   color: var(--color-on-primary);

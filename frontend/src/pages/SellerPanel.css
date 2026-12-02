@@ -15,6 +15,8 @@
   border: none;
   background: none;
   cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-light);
   border-bottom: calc(var(--border-width) * 2) solid transparent;
@@ -86,4 +88,28 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
+}
+
+.seller-status {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.seller-status--success {
+  background-color: var(--color-success);
+  color: var(--color-on-primary);
+}
+
+.seller-status--error {
+  background-color: var(--color-error);
+  color: var(--color-on-primary);
+}
+
+.seller-status--info {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
 }

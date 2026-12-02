@@ -186,7 +186,7 @@ const Product: FC = () => {
               </>
             )}
           </div>
-          <div data-slot="buy-box">
+          <div data-slot="buy-box" className="product-buy-box">
             <BuyBox key={product.id} product={product} />
           </div>
         </div>

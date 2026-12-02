@@ -10,6 +10,12 @@ import { SellerProducts } from "../components/seller/SellerProducts";
 import type { SellerMetrics, SellerOrder, Order } from "../api/types";
 import "./SellerPanel.css";
 
+function statusClass(order: { status: string; fulfillment_status: string }): string {
+  if (order.fulfillment_status === "DELIVERED") return "seller-status--success";
+  if (order.status === "FAILED" || order.status === "CANCELLED") return "seller-status--error";
+  return "seller-status--info";
+}
+
 const TABS = [
   { key: "overview", label: "Overview" },
   { key: "products", label: "Products" },
@@ -123,7 +129,11 @@ function Orders({ sellerId }: { sellerId: number }) {
               ))}
             </ul>
             <p>Subtotal: {formatCents(order.subtotal_cents)}</p>
-            <p>{orderStatusText(order as Pick<Order, "status" | "fulfillment_status">)}</p>
+            <p>
+              <span className={`seller-status ${statusClass(order)}`}>
+                {orderStatusText(order as Pick<Order, "status" | "fulfillment_status">)}
+              </span>
+            </p>
             {next && (
               <Button variant="primary" onClick={() => advance(order.id, next.status)}>
                 {next.label}
